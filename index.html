@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学習コーチング・サービス インフォグラフィック</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #0079C2;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <header class="bg-[#004AAD] text-white text-center py-12 px-4">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">AIを使いこなす人間コーチが、お子様の「どうしよう…」を「できた！」の自信に変える。</h1>
+        <p class="max-w-3xl mx-auto">作文・感想文から、自由研究・探究活動まで。あらゆる「考える宿題」をオンラインでサポート。100%の情熱とAIの無限のアイデアで、どんな課題も一生モノの学びに変えます。</p>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-4 md:p-8">
+
+        <section id="problem" class="my-12">
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-center text-[#004AAD] mb-2">答えのない宿題ほど、むずかしい。</h2>
+                <p class="text-center text-gray-600 mb-8">「何から手をつけていいか分からない…」そのお悩み、データにも表れています。</p>
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-xl font-bold mb-4">宿題の種類別「悩み時間」の比較</h3>
+                        <p class="text-gray-700 mb-4">計算問題など答えが明確な宿題に比べ、「自由研究」や「探究活動」といった答えのない宿題は、実際に手を動かす時間よりも、何をするか悩んでいる時間の方が圧倒的に長くなる傾向があります。</p>
+                        <ul class="space-y-2">
+                            <li class="flex items-center"><span class="text-2xl mr-2">📝</span> 原稿用紙を前に親子で固まってしまう。</li>
+                            <li class="flex items-center"><span class="text-2xl mr-2">🤔</span> 壮大なテーマ設定で、計画が立てられない。</li>
+                            <li class="flex items-center"><span class="text-2xl mr-2">😟</span> ただの代行に頼るのは、子どものためにならない気がする。</li>
+                        </ul>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="problemChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="solution" class="my-12">
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-center text-[#004AAD] mb-2">AIと人間の、最高のチームワーク</h2>
+                <p class="text-center text-gray-600 mb-8">私たちのサービスは、AIに丸投げする「代行」ではありません。人間とAIがそれぞれの得意分野を活かし、最高の学びを生み出します。</p>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-4 md:gap-0 text-center">
+                    <div class="bg-[#99D5ED] p-6 rounded-lg shadow-md w-64 h-64 flex flex-col justify-center">
+                        <h3 class="text-2xl font-bold text-white mb-2">人間コーチ</h3>
+                        <p class="text-white">お子様の気持ちに寄り添い、問いを立て、学びの方向性をデザインします。</p>
+                    </div>
+                    <div class="text-5xl font-bold text-[#0079C2] mx-4 my-4 md:my-0">+</div>
+                    <div class="bg-[#4CBBE6] p-6 rounded-lg shadow-md w-64 h-64 flex flex-col justify-center">
+                        <h3 class="text-2xl font-bold text-white mb-2">AIアシスタント</h3>
+                        <p class="text-white">思考の選択肢を無限に広げ、表現を磨き、リサーチを高速化します。</p>
+                    </div>
+                    <div class="text-5xl font-bold text-[#0079C2] mx-4 my-4 md:my-0">=</div>
+                     <div class="bg-[#0079C2] p-6 rounded-lg shadow-md w-64 h-64 flex flex-col justify-center">
+                        <h3 class="text-2xl font-bold text-white mb-2">最高の学び</h3>
+                        <p class="text-white">「できた！」という達成感と、一生モノの「考える力」が身につきます。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="my-12">
+             <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-center text-[#004AAD] mb-2">あらゆる「考える宿題」に対応</h2>
+                <p class="text-center text-gray-600 mb-8">作文から探究活動まで、幅広いご依頼に対応しています。特に、答えが一つではない課題ほど、私たちのサポートが真価を発揮します。</p>
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div class="chart-container">
+                        <canvas id="servicesChart"></canvas>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold mb-4">サポート可能な課題の例</h3>
+                        <p class="text-gray-700 mb-4">ご依頼の多い順に並んでいます。これら以外にも、プレゼン資料の作成やディベートの論点整理など、あらゆる「アイデアを形にする」プロセスをお手伝いします。</p>
+                        <ul class="space-y-2">
+                           <li class="flex items-center"><span class="text-xl mr-2 text-[#004AAD]">■</span> 自由研究・探究活動 (40%)</li>
+                           <li class="flex items-center"><span class="text-xl mr-2 text-[#0079C2]">■</span> 読書感想文・作文 (35%)</li>
+                           <li class="flex items-center"><span class="text-xl mr-2 text-[#4CBBE6]">■</span> 創作活動（短歌・詩など） (15%)</li>
+                           <li class="flex items-center"><span class="text-xl mr-2 text-[#99D5ED]">■</span> その他 (10%)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="gemini-feature" class="my-12">
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-center text-[#004AAD] mb-2">✨ AIアイデアジェネレーター</h2>
+                <p class="text-center text-gray-600 mb-8">自由研究のテーマに困っていませんか？キーワードを入力するだけで、AIがユニークな研究テーマを提案します。私たちのコーチングの「アイデア出し」を、ぜひ体験してみてください。</p>
+                <div class="max-w-xl mx-auto">
+                    <div class="flex flex-col sm:flex-row gap-2 mb-4">
+                        <input type="text" id="idea-keyword" class="flex-grow p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#0079C2] focus:outline-none" placeholder="例：恐竜、宇宙、昆虫など">
+                        <button id="generate-idea-btn" class="bg-[#0079C2] text-white font-bold py-3 px-6 rounded-lg hover:bg-[#005f9c] transition-colors shadow">アイデアを生成する</button>
+                    </div>
+                    <div id="idea-loader" class="hidden mx-auto my-4 loader"></div>
+                    <div id="idea-results" class="mt-6 bg-blue-50 p-4 rounded-lg min-h-[100px]"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" class="my-12">
+            <div class="bg-transparent rounded-lg py-6 md:py-8">
+                <h2 class="text-3xl font-bold text-center text-[#004AAD] mb-2">料金プランの目安</h2>
+                <p class="text-center text-gray-600 mb-8">ご要望に応じて柔軟にカスタマイズ可能です。まずはお気軽にご相談ください。</p>
+                <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col">
+                        <h3 class="text-xl font-bold text-center text-[#0079C2] mb-4">作文完成パック</h3>
+                        <p class="text-4xl font-bold text-center mb-4">¥3,800<span class="text-lg font-normal"> (税別)</span></p>
+                        <p class="text-gray-600 mb-6 flex-grow">読書感想文や作文など、1つの作品を完成まで徹底サポート。構成作成から表現のブラッシュアップまでお任せください。</p>
+                        <a href="#" class="mt-auto bg-[#0079C2] text-white text-center font-bold py-2 px-4 rounded-lg hover:bg-[#005f9c] transition-colors">このプランで相談する</a>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col border-4 border-[#0079C2]">
+                         <p class="text-center bg-[#0079C2] text-white font-bold py-1 px-4 rounded-full -mt-10 mx-auto">一番人気</p>
+                        <h3 class="text-xl font-bold text-center text-[#0079C2] mt-4 mb-4">自由研究スタートパック</h3>
+                        <p class="text-4xl font-bold text-center mb-4">¥2,800<span class="text-lg font-normal"> (税別)</span></p>
+                        <p class="text-gray-600 mb-6 flex-grow">テーマが決まらない、計画が立てられない…そんな「最初の壁」を突破するサポート。ユニークなテーマと具体的な計画を一緒に作ります。</p>
+                        <a href="#" class="mt-auto bg-[#0079C2] text-white text-center font-bold py-2 px-4 rounded-lg hover:bg-[#005f9c] transition-colors">このプランで相談する</a>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-lg p-6 flex flex-col">
+                        <h3 class="text-xl font-bold text-center text-[#0079C2] mb-4">総合サポートプラン</h3>
+                        <p class="text-4xl font-bold text-center mb-4">¥12,000<span class="text-lg font-normal"> / 月 (税別)</span></p>
+                        <p class="text-gray-600 mb-6 flex-grow">複数の宿題や継続的なサポートが必要な方向け。月4回のオンラインセッションで、様々な課題に柔軟に対応します。</p>
+                        <a href="#" class="mt-auto bg-[#0079C2] text-white text-center font-bold py-2 px-4 rounded-lg hover:bg-[#005f9c] transition-colors">このプランで相談する</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="process" class="my-12">
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-center text-[#004AAD] mb-2">サポート開始までの流れ</h2>
+                <p class="text-center text-gray-600 mb-8">お問い合わせからサポート開始まで、簡単4ステップで完了します。</p>
+                <div class="relative max-w-2xl mx-auto">
+                    <div class="absolute left-1/2 top-0 bottom-0 w-1 bg-[#99D5ED] transform -translate-x-1/2"></div>
+                    <div class="space-y-12">
+                        <div class="flex items-center w-full">
+                            <div class="w-1/2 flex justify-end">
+                                <div class="text-right pr-8">
+                                    <h3 class="font-bold text-lg text-[#004AAD]">ステップ1：お問い合わせ</h3>
+                                    <p class="text-gray-600">まずはお悩み相談フォームからご連絡ください。</p>
+                                </div>
+                            </div>
+                            <div class="relative">
+                                <div class="h-12 w-12 rounded-full bg-[#0079C2] text-white flex items-center justify-center text-2xl shadow-md">📧</div>
+                            </div>
+                            <div class="w-1/2"></div>
+                        </div>
+                        <div class="flex items-center w-full">
+                            <div class="w-1/2"></div>
+                            <div class="relative">
+                                <div class="h-12 w-12 rounded-full bg-[#0079C2] text-white flex items-center justify-center text-2xl shadow-md">💬</div>
+                            </div>
+                            <div class="w-1/2 flex justify-start">
+                                <div class="text-left pl-8">
+                                    <h3 class="font-bold text-lg text-[#004AAD]">ステップ2：オンライン相談</h3>
+                                    <p class="text-gray-600">お子様の状況や課題を詳しくヒアリングします。</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center w-full">
+                            <div class="w-1/2 flex justify-end">
+                                <div class="text-right pr-8">
+                                    <h3 class="font-bold text-lg text-[#004AAD]">ステップ3：プラン提案・契約</h3>
+                                    <p class="text-gray-600">最適なオーダーメイドプランとお見積もりを提案します。</p>
+                                </div>
+                            </div>
+                            <div class="relative">
+                                <div class="h-12 w-12 rounded-full bg-[#0079C2] text-white flex items-center justify-center text-2xl shadow-md">💡</div>
+                            </div>
+                            <div class="w-1/2"></div>
+                        </div>
+                        <div class="flex items-center w-full">
+                            <div class="w-1/2"></div>
+                            <div class="relative">
+                                <div class="h-12 w-12 rounded-full bg-[#0079C2] text-white flex items-center justify-center text-2xl shadow-md">✅</div>
+                            </div>
+                            <div class="w-1/2 flex justify-start">
+                                <div class="text-left pl-8">
+                                    <h3 class="font-bold text-lg text-[#004AAD]">ステップ4：サポート開始</h3>
+                                    <p class="text-gray-600">マンツーマンのオンラインコーチングが始まります。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="results" class="my-12">
+            <div class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-center text-[#004AAD] mb-2">コーチングで伸びる5つの力</h2>
+                <p class="text-center text-gray-600 mb-8">私たちのサポートは、単に宿題を終わらせるだけではありません。お子様の「考える力」そのものを育てます。</p>
+                 <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div class="chart-container">
+                        <canvas id="resultsChart"></canvas>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold mb-4">受講後の成長実感</h3>
+                        <p class="text-gray-700">多くの生徒が、コーチングを通じて様々な能力の向上を実感しています。特に「課題発見力」や「創造性」といった、これからの時代に不可欠なスキルが大きく伸びる傾向にあります。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#004AAD] text-white text-center py-12 px-4">
+        <h2 class="text-3xl font-bold mb-4">さあ、今年の夏は「答えのない問い」に、親子でワクワクしませんか？</h2>
+        <p class="max-w-3xl mx-auto mb-8">まずはお子様のお悩みをお聞かせください。私たちが、最高の学びの体験へと導きます。</p>
+        <a href="#" class="bg-white text-[#004AAD] font-bold py-3 px-8 rounded-full text-lg hover:bg-gray-200 transition-colors shadow-lg">まずは「初回お悩み相談(30分/無料)」に申し込む</a>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const wrapLabel = (label, maxWidth) => {
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+                for (const word of words) {
+                    if ((currentLine + word).length > maxWidth) {
+                        lines.push(currentLine.trim());
+                        currentLine = '';
+                    }
+                    currentLine += word + ' ';
+                }
+                lines.push(currentLine.trim());
+                return lines;
+            };
+            
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            };
+
+            const commonTooltipConfig = {
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    }
+                }
+            };
+
+            const brilliantBlues = ['#004AAD', '#0079C2', '#4CBBE6', '#99D5ED'];
+
+            const problemCtx = document.getElementById('problemChart').getContext('2d');
+            new Chart(problemCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['計算ドリル', '漢字練習', wrapLabel('読書感想文', 16), wrapLabel('自由研究・探究活動', 16)],
+                    datasets: [{
+                        label: '作業時間 (分)',
+                        data: [50, 45, 30, 25],
+                        backgroundColor: brilliantBlues[1],
+                        borderColor: brilliantBlues[0],
+                        borderWidth: 1
+                    }, {
+                        label: '悩み時間 (分)',
+                        data: [10, 15, 70, 120],
+                        backgroundColor: brilliantBlues[2],
+                        borderColor: brilliantBlues[1],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    ...commonTooltipConfig,
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            stacked: true,
+                        },
+                        y: {
+                            stacked: true,
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: '時間 (分)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        ...commonTooltipConfig.plugins,
+                        title: {
+                            display: true,
+                            text: '宿題の種類別「悩み時間」と「作業時間」'
+                        }
+                    }
+                }
+            });
+
+            const servicesCtx = document.getElementById('servicesChart').getContext('2d');
+            new Chart(servicesCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['自由研究・探究活動', '読書感想文・作文', '創作活動', 'その他'],
+                    datasets: [{
+                        label: 'ご依頼の割合',
+                        data: [40, 35, 15, 10],
+                        backgroundColor: brilliantBlues,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    ...commonTooltipConfig,
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        ...commonTooltipConfig.plugins,
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: true,
+                            text: 'サポート依頼内容の割合'
+                        }
+                    }
+                }
+            });
+
+            const resultsCtx = document.getElementById('resultsChart').getContext('2d');
+            new Chart(resultsCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['課題発見力', '論理的思考力', '創造性', '主体性', '自信'],
+                    datasets: [{
+                        label: 'コーチング前',
+                        data: [4, 5, 3, 3, 4],
+                        fill: true,
+                        backgroundColor: 'rgba(153, 213, 237, 0.2)',
+                        borderColor: '#99D5ED',
+                        pointBackgroundColor: '#99D5ED',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#99D5ED'
+                    }, {
+                        label: 'コーチング後',
+                        data: [8, 8, 9, 7, 9],
+                        fill: true,
+                        backgroundColor: 'rgba(0, 121, 194, 0.2)',
+                        borderColor: '#0079C2',
+                        pointBackgroundColor: '#0079C2',
+                        pointBorderColor: '#fff',
+                        pointHoverBackgroundColor: '#fff',
+                        pointHoverBorderColor: '#0079C2'
+                    }]
+                },
+                options: {
+                    ...commonTooltipConfig,
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    elements: {
+                        line: {
+                            borderWidth: 3
+                        }
+                    },
+                    scales: {
+                        r: {
+                            angleLines: {
+                                display: false
+                            },
+                            suggestedMin: 0,
+                            suggestedMax: 10,
+                            pointLabels: {
+                                font: {
+                                    size: 14
+                                }
+                            }
+                        }
+                    },
+                     plugins: {
+                        ...commonTooltipConfig.plugins,
+                        title: {
+                            display: true,
+                            text: '受講によるスキル向上レーダー'
+                        }
+                    }
+                }
+            });
+
+            const ideaBtn = document.getElementById('generate-idea-btn');
+            const ideaKeyword = document.getElementById('idea-keyword');
+            const ideaLoader = document.getElementById('idea-loader');
+            const ideaResults = document.getElementById('idea-results');
+
+            const callGeminiAPI = async (prompt, retries = 3, delay = 1000) => {
+                const apiKey = ""; 
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+                
+                let chatHistory = [{ role: "user", parts: [{ text: prompt }] }];
+                const payload = { contents: chatHistory };
+
+                for (let i = 0; i < retries; i++) {
+                    try {
+                        const response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        if (!response.ok) {
+                            throw new Error(`HTTP error! status: ${response.status}`);
+                        }
+
+                        const result = await response.json();
+                        if (result.candidates && result.candidates.length > 0 &&
+                            result.candidates[0].content && result.candidates[0].content.parts &&
+                            result.candidates[0].content.parts.length > 0) {
+                            return result.candidates[0].content.parts[0].text;
+                        } else {
+                            throw new Error('Invalid response structure from Gemini API');
+                        }
+                    } catch (error) {
+                        if (i === retries - 1) {
+                            throw error;
+                        }
+                        await new Promise(res => setTimeout(res, delay * Math.pow(2, i)));
+                    }
+                }
+            };
+
+            ideaBtn.addEventListener('click', async () => {
+                const keyword = ideaKeyword.value.trim();
+                if (!keyword) {
+                    ideaResults.innerHTML = '<p class="text-red-500">キーワードを入力してください。</p>';
+                    return;
+                }
+
+                ideaLoader.classList.remove('hidden');
+                ideaResults.innerHTML = '';
+                ideaBtn.disabled = true;
+                ideaBtn.classList.add('opacity-50', 'cursor-not-allowed');
+
+                try {
+                    const prompt = `「${keyword}」というキーワードを元に、日本の小学生が夏休みの自由研究で取り組めそうな、ユニークで面白い研究テーマのアイデアを5つ、箇条書きで提案してください。`;
+                    const responseText = await callGeminiAPI(prompt);
+                    
+                    const ideas = responseText.split('\n').filter(line => line.trim().startsWith('・') || line.trim().startsWith('*'));
+                    if (ideas.length > 0) {
+                        const ul = document.createElement('ul');
+                        ul.className = 'list-disc list-inside space-y-2 text-left';
+                        ideas.forEach(idea => {
+                            const li = document.createElement('li');
+                            li.textContent = idea.replace(/^[・*]\s*/, '');
+                            ul.appendChild(li);
+                        });
+                        ideaResults.appendChild(ul);
+                    } else {
+                         ideaResults.innerHTML = '<p class="text-gray-600">AIからの応答を解析できませんでした。別のキーワードでお試しください。</p>';
+                    }
+
+                } catch (error) {
+                    ideaResults.innerHTML = '<p class="text-red-500">アイデアの生成中にエラーが発生しました。しばらくしてからもう一度お試しください。</p>';
+                } finally {
+                    ideaLoader.classList.add('hidden');
+                    ideaBtn.disabled = false;
+                    ideaBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
